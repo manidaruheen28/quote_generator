@@ -52,4 +52,4 @@ The database is created automatically when the application starts.
 
 ## Screenshot
 
-Add your application screenshot here.
+![Quote Generator](./screenshot/working.png)
