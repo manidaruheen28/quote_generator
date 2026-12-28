@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quote Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>✨ Random Quote Generator</h1>
+        <p class="subtitle">Get inspired with a new quote!</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p class="message {{ category }}">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="quote-box">
+
+            {% if quote %}
+                <h2>"{{ quote }}"</h2>
+                <p class="author">— {{ author }}</p>
+            {% else %}
+                <h2>Click the button to generate a quote!</h2>
+            {% endif %}
+
+            <a href="{{ url_for('new_quote') }}" class="btn">
+                Generate New Quote
+            </a>
+
+        </div>
+
+        <h2 class="history-title">📜 Quote History</h2>
+
+        <table>
+            <tr>
+                <th>Quote</th>
+                <th>Author</th>
+                <th>Fetched At</th>
+            </tr>
+
+            {% for item in history %}
+            <tr>
+                <td>{{ item['text'] }}</td>
+                <td>{{ item['author'] }}</td>
+                <td>{{ item['fetched_at'] }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="3">No quotes available yet.</td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</body>
+</html>
